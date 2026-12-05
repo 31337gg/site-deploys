@@ -1,0 +1,113 @@
+name: Deploy sites to GitHub Pages
+
+# Every folder in sites/<name>/ is published as its own repository <owner>/<name>
+# with GitHub Pages turned on (branch main, root). The repository is created on
+# the first deploy. Pushing changes to sites/<name>/ redeploys only that site.
+
+on:
+  push:
+    branches: [main]
+    paths: ['sites/**']
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Folder name in sites/ to deploy (empty = all sites)'
+        required: false
+        default: ''
+
+concurrency:
+  group: deploy-sites
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the token
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Add a DEPLOY_TOKEN secret (fine-grained token: Administration, Contents and Pages read & write on all repositories)."
+            exit 1
+          fi
+
+      - name: Find the sites to deploy
+        id: sites
+        env:
+          INPUT_SITE: ${{ github.event.inputs.site }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "$INPUT_SITE" ]; then list="$INPUT_SITE"; else list=$(ls -1 sites); fi
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            list=$(ls -1 sites)
+          else
+            list=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- sites | cut -d/ -f2 | sort -u)
+          fi
+          # keep only folders that still exist and have a valid repository name
+          out=""
+          for s in $list; do
+            if [ -d "sites/$s" ] && echo "$s" | grep -Eq '^[A-Za-z0-9._-]+$'; then out="$out $s"; fi
+          done
+          echo "list=$(echo $out)" >> "$GITHUB_OUTPUT"
+          echo "Sites: ${out:-none}"
+
+      - name: Deploy
+        if: steps.sites.outputs.list != ''
+        env:
+          SITES: ${{ steps.sites.outputs.list }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "## Deployed sites" >> "$GITHUB_STEP_SUMMARY"
+          for site in $SITES; do
+            repo="$OWNER/$site"
+            echo "::group::$repo"
+
+            # 1. Create the repository on the first deploy
+            if ! gh api "repos/$repo" --silent 2>/dev/null; then
+              echo "Creating $repo"
+              gh api -X POST user/repos -f name="$site" -F private=false \
+                -f description="Static website — deployed from ${GITHUB_REPOSITORY}" --silent
+              sleep 3
+            fi
+
+            # 2. Replace the repository contents with sites/<name>
+            work="$(mktemp -d)"
+            url="https://x-access-token:${GH_TOKEN}@github.com/${repo}.git"
+            if git ls-remote --exit-code --heads "$url" main >/dev/null 2>&1; then
+              git clone --quiet --depth 1 --branch main "$url" "$work"
+              find "$work" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            else
+              git init --quiet -b main "$work"
+              git -C "$work" remote add origin "$url"
+            fi
+            cp -a "sites/$site/." "$work/"
+            git -C "$work" add -A
+            if git -C "$work" diff --cached --quiet; then
+              echo "No changes for $repo"
+            else
+              git -C "$work" commit --quiet -m "Deploy from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+              git -C "$work" push --quiet origin main
+            fi
+
+            # 3. Turn on GitHub Pages (branch main, root) if it is off
+            if ! gh api "repos/$repo/pages" --silent 2>/dev/null; then
+              gh api -X POST "repos/$repo/pages" -f "source[branch]=main" -f "source[path]=/" --silent \
+                || echo "::warning::Could not turn on Pages for $repo; turn it on in Settings > Pages."
+            fi
+            page=$(gh api "repos/$repo/pages" --jq .html_url 2>/dev/null || echo "https://${OWNER}.github.io/${site}/")
+            echo "- **$site** → $page" >> "$GITHUB_STEP_SUMMARY"
+            echo "$repo → $page"
+            echo "::endgroup::"
+          done
