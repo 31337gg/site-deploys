@@ -1,12 +1,15 @@
 # BC International Logistics — website
 
-Static one-page website for BC International Logistics (vehicle shipping from US auctions to Europe).
+Static website for BC International Logistics LLC (vehicle shipping from US auctions to Europe) in English (`/`) and Polish (`/pl/`), with Terms and Conditions and Privacy Policy in both languages.
 It uses plain HTML, CSS and vanilla JavaScript, with no framework and no build step required to host it.
 
 ## Structure
 
 ```
-index.html            The page
+index.html                      English page
+pl/index.html                   Polish page
+terms/, privacy/                English legal pages
+pl/regulamin/, pl/polityka-prywatnosci/   Polish legal pages
 css/styles.css        All styles (self-hosted fonts, base layer, component classes)
 js/main.js            Mobile menu, quote dialog, forms, VIN tracker demo, route calculator, stats counters, hero route map
 assets/fonts/         Inter, Inter Tight (woff2, latin + latin-ext)
@@ -26,8 +29,8 @@ robots.txt, sitemap.xml, site.webmanifest
 3. **VIN tracking:** the tracker is a demo. It shows the entered VIN on an example timeline.
    Connect it to the real tracking system (or link to it) before launch.
 4. **Placeholders:** the example timeline shows `ETA [DATE]`.
-5. **Polish version and legal pages:** the EN/PL switch and the Terms and Conditions / Privacy Policy links in the footer are placeholders until those pages exist.
-6. **Prices:** route and pickup prices are in the HTML (`#routes`, `#land-transport`) and in the route data in `js/main.js` (`ROUTES`). Update both when prices change.
+5. **Legal pages:** the Terms and Conditions and Privacy Policy are the company's texts from the previous site (effective May 1, 2026). The Polish texts were proofread for grammar; have both reviewed before changes.
+6. **Prices:** route and pickup prices are in the HTML of both languages (`#routes`, `#land-transport`) and in the route data in the `scene-config` block at the end of each page. Update all of them when prices change (or rebuild from the design).
 
 ## Notes
 

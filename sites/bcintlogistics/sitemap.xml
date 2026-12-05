@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bcintlogistics.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bcintlogistics.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bcintlogistics.com/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bcintlogistics.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bcintlogistics.com/"/>
+  </url>
+  <url>
+    <loc>https://bcintlogistics.com/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bcintlogistics.com/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bcintlogistics.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bcintlogistics.com/"/>
+  </url>
+  <url>
+    <loc>https://bcintlogistics.com/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bcintlogistics.com/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bcintlogistics.com/pl/regulamin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bcintlogistics.com/terms/"/>
+  </url>
+  <url>
+    <loc>https://bcintlogistics.com/pl/regulamin/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bcintlogistics.com/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bcintlogistics.com/pl/regulamin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bcintlogistics.com/terms/"/>
+  </url>
+  <url>
+    <loc>https://bcintlogistics.com/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bcintlogistics.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bcintlogistics.com/pl/polityka-prywatnosci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bcintlogistics.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://bcintlogistics.com/pl/polityka-prywatnosci/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bcintlogistics.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bcintlogistics.com/pl/polityka-prywatnosci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bcintlogistics.com/privacy/"/>
+  </url>
 </urlset>

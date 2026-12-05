@@ -87,7 +87,8 @@
     var vin = String(form.elements.vin.value || '').trim().toUpperCase();
     var label = $('[data-t="vinLabel"]');
     var shown = $('[data-t="vinShown"]');
-    if (label) label.textContent = vin ? 'Shipment' : 'Example shipment';
+    var ui = JSON.parse(($('#scene-config') || { textContent: '{}' }).textContent);
+    if (label) label.textContent = vin ? (ui.shipment || 'Shipment') : (ui.example || 'Example shipment');
     if (shown) shown.textContent = 'VIN ' + (vin || '1HGBH41JXMN109186');
   }
 
@@ -139,25 +140,12 @@
   /* ------------------------------------------------------------------
    * Scene code shared with the design file (routes data + hero route map)
    * ------------------------------------------------------------------ */
-  var cfg = JSON.parse($('#scene-config').textContent);
+  var cfgEl = $('#scene-config');
+  if (!cfgEl) return; // pages without the route calculator and map (legal pages)
+  var cfg = JSON.parse(cfgEl.textContent);
   function Scene(props) { this.props = props; }
   Scene.prototype = {
-    get ROUTES() {
-return {
-from: [['NYC', 'Newark, NJ'], ['SAV', 'Savannah, GA'], ['HOU', 'Houston, TX'], ['LAX', 'Los Angeles, CA'], ['IND', 'Indianapolis, IN']],
-to: [['ROT', 'Rotterdam'], ['BRE', 'Bremerhaven'], ['KLA', 'Klaipėda'], ['GDY', 'Gdynia']],
-// [days, price] per terminal (rows) × port (columns)
-p: [
-[['22–27', 995], ['23–28', 1195], ['24–30', 1195], ['26–32', 1495]],
-[['15–22', 995], ['17–23', 1195], ['18–24', 1195], ['20–27', 1495]],
-[['24–29', 1095], ['25–31', 1295], ['26–32', 1295], ['28–34', 1595]],
-[['30–44', 1545], ['32–46', 1745], ['33–47', 1745], ['35–49', 2045]],
-[['22–30', 1095], ['24–32', 1295], ['25–33', 1295], ['27–35', 1595]]
-]
-};
-},
-
-get LAND() { return '|12:b.1.f.2|18:b.3.f.4.k.1|1e:c.1.e.1.g.7.12.1|1k:e.2.i.7|1q:e.1.g.2.j.8.x.1|1x:b.2.g.4.l.9.1b.1.1i.1|23:d.1.f.1.i.1.k.1.p.8.1e.1.1k.5.1u.2|29:s.8.1h.1.1o.5|2f:d.2.h.1.j.2.m.3.u.8.1k.1.1o.1.1r.6.1y.2.21.2|2l:e.1.g.3.l.1.n.4.w.9.1o.1.1s.1.1w.c.2b.2|2r:6.2.h.4.n.1.p.5.z.9.1k.2.1s.1.1w.h.2e.7|2x:5.7.e.2.i.5.p.1.u.2.12.8.1n.3.1y.1.20.r.2s.4|32:0.1.4.g.q.2.t.1.w.3.13.7.1n.8.1w.1.20.5.26.w|38:0.2.5.r.z.3.15.6.1r.8.20.9.2a.y|3e:0.3.4.t.10.2.13.1.17.6.1h.3.1t.8.23.1b|3k:2.1.5.1.7.s.10.5.19.5.1j.4.1w.4.21.3.25.1f|3p:3.1.7.q.10.1.14.1.1c.3.1n.1.1y.4.23.1l|3v:6.s.11.1.13.1.17.2.1e.3.20.4.26.1o|41:6.t.15.3.1h.2.24.3.29.1j.3t.5|46:5.1.7.4.c.2.g.k.17.3.1k.1.25.6.2g.1f.3y.1|4b:9.2.i.j.18.3.1d.1.28.5.2g.1f.42.2|4h:a.2.k.j.1a.7.26.2.2e.2.2i.1h.47.2|4m:9.1.m.k.1a.1.1c.7.28.2.2f.1.2h.1.2l.1i.4b.3|4r:8.1.m.o.1c.9.2a.3.2i.1.2k.1.2o.1i.4f.3|4w:6.1.n.p.1d.b.2b.2.2f.1.2k.1.2m.1p.4c.1.4k.2|51:q.n.1f.b.2e.1.2g.3.2l.1y.4p.1.4x.1|56:r.o.1g.c.2j.2.2n.20.4u.1|5b:s.10.1t.1.2l.1.2o.22.4r.1|5g:u.v.1q.1.1u.3.2p.25.4v.2|5l:v.x.1v.4.2q.28|5p:w.y.1y.1.2t.u.3p.1c.53.1|5u:x.10.2w.i.3g.1.3j.6.3s.1d|5y:x.x.1w.1.2y.8.38.8.3m.5.3t.1f.5b.1|63:y.x.2w.7.38.2.3b.7.3q.4.3x.1e.5f.3|67:z.x.2y.8.3b.2.3f.6.3t.4.41.1b.5i.1|6b:z.x.30.6.3b.1.3f.2.3i.3.3m.1.3o.d.44.1b.5m.1|6f:10.w.32.5.39.1.3d.1.3k.2.3o.f.46.16.5d.1.5g.1.5p.2|6j:11.w.34.5.3n.2.3q.f.49.15.5j.2.5t.1|6n:12.u.36.4.3l.1.3q.1.3u.f.4b.1a.5o.1.5v.2|6r:13.v.3e.7.42.1l.5r.2.5x.3|6u:15.u.3b.b.41.1.44.1k.5t.2.5x.3.61.1|6y:17.r.3c.c.46.1n.5z.1.61.1|71:18.q.3c.h.3x.2.47.1p.62.1|75:19.1.1c.m.3d.k.3z.5.46.1.49.1q|78:1a.1.1d.g.1w.3.3f.16.4m.1g|7b:1c.1.1e.c.1z.2.3a.1.3g.v.4c.b.4p.1f|7e:1c.2.1f.a.20.2.3f.z.4f.a.4s.1e|7h:1e.1.1h.9.21.2.3g.10.4i.a.4x.1b|7j:1f.1.1i.8.22.1.3g.12.4j.b.4x.1.51.2.56.13|7m:1k.7.3h.13.4m.a.4x.3.58.13.6d.1|7p:1l.6.22.3.3i.14.4o.g.5d.y.6f.1|7r:1m.6.23.1.26.2.3i.16.4q.g.5d.2.5g.b.5v.c.68.2|7t:1m.7.1y.2.28.2.3k.16.4s.e.5h.b.5x.b.6a.1|7v:1n.7.1y.3.2c.3.3l.16.4u.d.5j.9.5z.a.6b.1|7x:1p.c.29.1.2h.1.3m.17.4v.c.5k.9.61.a.6m.1|7z:1s.9.3m.19.4y.8.5m.7.63.a.6n.2|81:1y.7.3n.19.4z.7.5o.5.67.9.6p.1|83:1z.7.3o.1b.50.5.5q.4.69.9.6r.1|84:22.4.3o.1f.5r.4.6a.1.6c.7|85:24.2.2g.2.3p.1d.5s.3.6b.1.6e.5.6w.1|87:25.2.2f.5.2p.1.3r.1c.56.3.5u.3.6c.1.6g.4.6v.2|88:26.2.2e.3.2i.8.3t.1h.5v.2.6d.1.6i.2.6t.1.6x.1|89:28.2.2c.f.3u.1g.5w.1.5y.2.6e.1.6y.3|8a:2d.g.3v.1f.5z.2.6f.1.70.2|8a:2d.h.3x.9.49.11.5z.1.6g.2.6t.1.70.1.81.1|8b:2d.l.3y.2.4a.z.6d.2.6h.2.6t.3|8b:2d.m.4e.v.6e.2.6h.2.6s.3|8c:2d.n.4e.u.6f.3.6j.2.6r.5|8c:2c.o.4e.t.6g.3.6p.8.74.1|8c:2b.o.4e.s.6h.3.6p.7.74.1|8c:2b.q.32.2.4e.r.6g.1.6i.3.6q.5.6x.1.6z.2.77.3.7b.1|8c:2c.t.4e.q.6i.5.6q.5.6x.3.7c.3|8b:2b.y.4f.o.6i.3.6t.1.6x.2.72.1.79.8|8b:2a.11.4f.n.6j.2.7b.8.7n.2|8a:2a.12.4g.m.78.1.7b.8.7k.2.7p.1|8a:2b.11.4g.m.6l.5.7c.7|89:2b.11.4g.l.6p.4.6u.1.6y.1.7c.2.7h.2|88:2c.z.4f.m.6u.1.6y.1.7h.2.7r.1|87:2c.x.4f.m.7s.1|85:2c.w.4e.l.72.2.7a.1|84:2c.u.4c.n.56.1.70.4.79.1|83:2c.u.4b.n.54.2.6v.2.6y.5.78.2|81:2c.t.4a.n.52.2.6s.a.76.3.7r.1|7z:2e.q.49.m.4z.4.6p.d.74.4|7x:2e.p.48.k.4x.5.6n.j.7v.1|7v:2e.o.47.j.4w.4.6l.k|7t:2e.n.47.h.4v.3.55.1.6h.o|7r:2d.n.46.h.4t.4.6d.q|7p:2c.m.46.g.4s.3.6a.t|7m:2b.j.44.g.4q.3.67.t|7j:2a.h.43.e.4p.1.65.t|7h:2a.g.42.d.64.t|7e:29.g.40.d.61.t|7b:27.h.40.b.5z.t|78:26.g.3y.a.5x.s|75:25.f.3x.9.5v.r|71:24.e.3v.8.5s.7.65.d|6y:23.d.3u.6.5p.6.63.1.65.9|6u:22.9.2c.2.5m.2.62.8|6r:20.b.60.7|6n:1z.b.5w.7|6j:1y.a.5v.3.6g.2|6f:1w.8.6b.2|6b:1v.5.21.1.68.1|67:1u.5.5l.2.62.1|63:1s.6.5i.1.5x.2|5y:1r.5.5r.2|5u:1p.5.5m.3|5p:1n.5|5l:1n.5|5g:1m.3.3r.1|5b:1k.3|56:1j.2.1q.1|51:1i.2|4w:1g.3.1x.1|4r:1g.2||'; },
+    get LAND() { return '|12:b.1.f.2|18:b.3.f.4.k.1|1e:c.1.e.1.g.7.12.1|1k:e.2.i.7|1q:e.1.g.2.j.8.x.1|1x:b.2.g.4.l.9.1b.1.1i.1|23:d.1.f.1.i.1.k.1.p.8.1e.1.1k.5.1u.2|29:s.8.1h.1.1o.5|2f:d.2.h.1.j.2.m.3.u.8.1k.1.1o.1.1r.6.1y.2.21.2|2l:e.1.g.3.l.1.n.4.w.9.1o.1.1s.1.1w.c.2b.2|2r:6.2.h.4.n.1.p.5.z.9.1k.2.1s.1.1w.h.2e.7|2x:5.7.e.2.i.5.p.1.u.2.12.8.1n.3.1y.1.20.r.2s.4|32:0.1.4.g.q.2.t.1.w.3.13.7.1n.8.1w.1.20.5.26.w|38:0.2.5.r.z.3.15.6.1r.8.20.9.2a.y|3e:0.3.4.t.10.2.13.1.17.6.1h.3.1t.8.23.1b|3k:2.1.5.1.7.s.10.5.19.5.1j.4.1w.4.21.3.25.1f|3p:3.1.7.q.10.1.14.1.1c.3.1n.1.1y.4.23.1l|3v:6.s.11.1.13.1.17.2.1e.3.20.4.26.1o|41:6.t.15.3.1h.2.24.3.29.1j.3t.5|46:5.1.7.4.c.2.g.k.17.3.1k.1.25.6.2g.1f.3y.1|4b:9.2.i.j.18.3.1d.1.28.5.2g.1f.42.2|4h:a.2.k.j.1a.7.26.2.2e.2.2i.1h.47.2|4m:9.1.m.k.1a.1.1c.7.28.2.2f.1.2h.1.2l.1i.4b.3|4r:8.1.m.o.1c.9.2a.3.2i.1.2k.1.2o.1i.4f.3|4w:6.1.n.p.1d.b.2b.2.2f.1.2k.1.2m.1p.4c.1.4k.2|51:q.n.1f.b.2e.1.2g.3.2l.1y.4p.1.4x.1|56:r.o.1g.c.2j.2.2n.20.4u.1|5b:s.10.1t.1.2l.1.2o.22.4r.1|5g:u.v.1q.1.1u.3.2p.25.4v.2|5l:v.x.1v.4.2q.28|5p:w.y.1y.1.2t.u.3p.1c.53.1|5u:x.10.2w.i.3g.1.3j.6.3s.1d|5y:x.x.1w.1.2y.8.38.8.3m.5.3t.1f.5b.1|63:y.x.2w.7.38.2.3b.7.3q.4.3x.1e.5f.3|67:z.x.2y.8.3b.2.3f.6.3t.4.41.1b.5i.1|6b:z.x.30.6.3b.1.3f.2.3i.3.3m.1.3o.d.44.1b.5m.1|6f:10.w.32.5.39.1.3d.1.3k.2.3o.f.46.16.5d.1.5g.1.5p.2|6j:11.w.34.5.3n.2.3q.f.49.15.5j.2.5t.1|6n:12.u.36.4.3l.1.3q.1.3u.f.4b.1a.5o.1.5v.2|6r:13.v.3e.7.42.1l.5r.2.5x.3|6u:15.u.3b.b.41.1.44.1k.5t.2.5x.3.61.1|6y:17.r.3c.c.46.1n.5z.1.61.1|71:18.q.3c.h.3x.2.47.1p.62.1|75:19.1.1c.m.3d.k.3z.5.46.1.49.1q|78:1a.1.1d.g.1w.3.3f.16.4m.1g|7b:1c.1.1e.c.1z.2.3a.1.3g.v.4c.b.4p.1f|7e:1c.2.1f.a.20.2.3f.z.4f.a.4s.1e|7h:1e.1.1h.9.21.2.3g.10.4i.a.4x.1b|7j:1f.1.1i.8.22.1.3g.12.4j.b.4x.1.51.2.56.13|7m:1k.7.3h.13.4m.a.4x.3.58.13.6d.1|7p:1l.6.22.3.3i.14.4o.g.5d.y.6f.1|7r:1m.6.23.1.26.2.3i.16.4q.g.5d.2.5g.b.5v.c.68.2|7t:1m.7.1y.2.28.2.3k.16.4s.e.5h.b.5x.b.6a.1|7v:1n.7.1y.3.2c.3.3l.16.4u.d.5j.9.5z.a.6b.1|7x:1p.c.29.1.2h.1.3m.17.4v.c.5k.9.61.a.6m.1|7z:1s.9.3m.19.4y.8.5m.7.63.a.6n.2|81:1y.7.3n.19.4z.7.5o.5.67.9.6p.1|83:1z.7.3o.1b.50.5.5q.4.69.9.6r.1|84:22.4.3o.1f.5r.4.6a.1.6c.7|85:24.2.2g.2.3p.1d.5s.3.6b.1.6e.5.6w.1|87:25.2.2f.5.2p.1.3r.1c.56.3.5u.3.6c.1.6g.4.6v.2|88:26.2.2e.3.2i.8.3t.1h.5v.2.6d.1.6i.2.6t.1.6x.1|89:28.2.2c.f.3u.1g.5w.1.5y.2.6e.1.6y.3|8a:2d.g.3v.1f.5z.2.6f.1.70.2|8a:2d.h.3x.9.49.11.5z.1.6g.2.6t.1.70.1.81.1|8b:2d.l.3y.2.4a.z.6d.2.6h.2.6t.3|8b:2d.m.4e.v.6e.2.6h.2.6s.3|8c:2d.n.4e.u.6f.3.6j.2.6r.5|8c:2c.o.4e.t.6g.3.6p.8.74.1|8c:2b.o.4e.s.6h.3.6p.7.74.1|8c:2b.q.32.2.4e.r.6g.1.6i.3.6q.5.6x.1.6z.2.77.3.7b.1|8c:2c.t.4e.q.6i.5.6q.5.6x.3.7c.3|8b:2b.y.4f.o.6i.3.6t.1.6x.2.72.1.79.8|8b:2a.11.4f.n.6j.2.7b.8.7n.2|8a:2a.12.4g.m.78.1.7b.8.7k.2.7p.1|8a:2b.11.4g.m.6l.5.7c.7|89:2b.11.4g.l.6p.4.6u.1.6y.1.7c.2.7h.2|88:2c.z.4f.m.6u.1.6y.1.7h.2.7r.1|87:2c.x.4f.m.7s.1|85:2c.w.4e.l.72.2.7a.1|84:2c.u.4c.n.56.1.70.4.79.1|83:2c.u.4b.n.54.2.6v.2.6y.5.78.2|81:2c.t.4a.n.52.2.6s.a.76.3.7r.1|7z:2e.q.49.m.4z.4.6p.d.74.4|7x:2e.p.48.k.4x.5.6n.j.7v.1|7v:2e.o.47.j.4w.4.6l.k|7t:2e.n.47.h.4v.3.55.1.6h.o|7r:2d.n.46.h.4t.4.6d.q|7p:2c.m.46.g.4s.3.6a.t|7m:2b.j.44.g.4q.3.67.t|7j:2a.h.43.e.4p.1.65.t|7h:2a.g.42.d.64.t|7e:29.g.40.d.61.t|7b:27.h.40.b.5z.t|78:26.g.3y.a.5x.s|75:25.f.3x.9.5v.r|71:24.e.3v.8.5s.7.65.d|6y:23.d.3u.6.5p.6.63.1.65.9|6u:22.9.2c.2.5m.2.62.8|6r:20.b.60.7|6n:1z.b.5w.7|6j:1y.a.5v.3.6g.2|6f:1w.8.6b.2|6b:1v.5.21.1.68.1|67:1u.5.5l.2.62.1|63:1s.6.5i.1.5x.2|5y:1r.5.5r.2|5u:1p.5.5m.3|5p:1n.5|5l:1n.5|5g:1m.3.3r.1|5b:1k.3|56:1j.2.1q.1|51:1i.2|4w:1g.3.1x.1|4r:1g.2||'; },
 
 mapInit() {
 const rows = this.LAND.split('|').map((r) => {
@@ -198,7 +186,7 @@ const X = (lon) => W / 2 + (lon - lonC) * k + shift * W, Y = (lat) => cyM - (yM(
 if (key !== m.key) {
 m.key = key; el.width = W * dpr; el.height = H * dpr;
 let cx = W * 0.25, cy = H * 0.35, rx = W * 0.25, ry = H * 0.3;
-if (hE) { cx = hE.offsetLeft + hE.offsetWidth / 2; cy = hE.offsetTop + hE.offsetHeight / 2; rx = hE.offsetWidth * 0.62; ry = hE.offsetHeight * 0.62; }
+if (hE) { cx = hE.offsetLeft + hE.offsetWidth / 2; cy = hE.offsetTop + hE.offsetHeight / 2; rx = Math.max(1, hE.offsetWidth * 0.62); ry = Math.max(1, hE.offsetHeight * 0.62); }
 const clr = num(pr.textClear, 0.8), ss = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 m.fade = (x, y) => 1 - clr * (1 - ss(0.5, 1.15, Math.hypot((x - cx) / rx, (y - cy) / ry)));
 const buckets = Array.from({ length: 8 }, () => []);
@@ -208,7 +196,7 @@ if (lat < 8 || lat > 74) continue;
 for (let x = (((W / 2 + shift * W) % sp) + sp) % sp; x < W; x += sp) {
 const lon = lonC + (x - W / 2 - shift * W) / k;
 if (lon < -170 || lon > 60 || !m.land(lat, lon)) continue;
-buckets[Math.min(7, Math.floor(m.fade(x, y) * 8))].push(x, y);
+buckets[Math.max(0, Math.min(7, Math.floor(m.fade(x, y) * 8) || 0))].push(x, y);
 }
 }
 m.dots = buckets; m.dotR = Math.max(0.9, sp * 0.14);
@@ -285,11 +273,11 @@ c.globalAlpha = 1;
   /* ------------------------------------------------------------------
    * Route calculator: terminal × port -> transit time and price
    * ------------------------------------------------------------------ */
-  var R = scene.ROUTES;
+  var R = cfg.routes;
   var sel = { from: 1, to: 0 };
   var priceBox = $('[data-price]');
   var DIGITS = '<i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i>';
-  var money = function (n) { return '$' + n.toLocaleString('en-US'); };
+  var money = function (n) { return '$' + n.toLocaleString(cfg.locale); };
 
   function setPrice(str) {
     if (!priceBox) return;
