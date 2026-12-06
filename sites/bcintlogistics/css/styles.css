@@ -431,7 +431,7 @@ p,dd,h1,h2,h3{overflow-wrap:anywhere}
 .cta-15{margin:0;font-size:15px;line-height:1.55;color:#4B5565;max-width:340px}
 .cta-16{display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;padding-bottom:48px}
 .cta-17{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px}
-.cta-18{height:40px;width:auto;align-self:flex-start;filter:brightness(0) invert(1)}
+.cta-18{height:40px;width:auto;align-self:flex-start}
 .cta-19{margin:0;font-size:14px;line-height:1.6;max-width:300px}
 .cta-20{display:flex;flex-direction:column;gap:10px;font-size:14px}
 .cta-21{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;font-size:13px;color:#8FA1B8;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between}
