@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Tickets — Medieval Torture Museum</title>
+<meta name="description" content="Choose your experience at the Medieval Torture Museum: Museum Only or the Complete Experience with audioguide and ghost hunting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Figtree:wght@400;500;600;700;800;900&amp;family=Goblin+One&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/bracelet-hero.webp" type="image/webp">
+<link rel="stylesheet" href="css/tickets.css">
+</head>
+<body>
+
+<!--
+  Pricing and options. WordPress can print this block per city page.
+  All amounts are in cents.
+-->
+<script type="application/json" id="mtm-config">
+{
+  "city": "St. Augustine",
+  "cities": {
+    "St. Augustine": { "first": 4599, "third": 2799, "next": 2599, "museum": 3299, "tax": 0.065, "taxLabel": "Florida sales tax 6.5%", "taxShort": "Florida sales tax" },
+    "Chicago":       { "first": 4849, "third": 2949, "next": 2749, "museum": 3499, "tax": 0.09,  "taxLabel": "Chicago amusement tax 9%", "taxShort": "Chicago amusement tax" },
+    "Los Angeles":   { "first": 4849, "third": 2949, "next": 2749, "museum": 3499, "tax": 0,     "taxLabel": "", "taxShort": "" }
+  },
+  "insurance": 220,
+  "bracelet": { "price": 499, "was": 1199 },
+  "maxTickets": 10,
+  "maxBracelets": 20,
+  "promoCodes": { "MUSEUM10": { "pct": 10, "label": "10% off" }, "GHOST5": { "off": 500, "label": "$5 off" } },
+  "links": { "terms": "#terms", "refunds": "#refunds", "insuranceTerms": "#insurance-terms" }
+}
+</script>
+
+<div class="page" id="mtm-page">
+  <main class="tickets" id="mtm-tickets">
+    <header class="hero">
+      <span class="hero__eyebrow">Tickets</span>
+      <h1 class="hero__title">Choose Your Experience</h1>
+      <p class="hero__lead">Two ways to explore the Medieval Torture Museum</p>
+    </header>
+
+    <ul class="perks" role="list">
+      <li class="perk">
+        <span class="perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="i-rot-20"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span>
+        <span class="perk__text"><strong>Processing fee included</strong><span>Tax at checkout</span></span>
+      </li>
+      <li class="perk">
+        <span class="perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+        <span class="perk__text"><strong>Instant entry</strong><span>Digital QR ticket</span></span>
+      </li>
+      <li class="perk">
+        <span class="perk__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span class="perk__text"><strong>Flexible</strong><span>Choose when to visit</span></span>
+      </li>
+    </ul>
+
+    <div class="layout">
+      <div class="layout__main">
+        <fieldset class="plans">
+          <legend class="sr-only">Ticket type</legend>
+
+          <label class="plan" data-plan="museum">
+            <input class="plan__input" type="radio" name="plan" value="museum">
+            <span class="plan__radio" aria-hidden="true"></span>
+            <span class="plan__body">
+              <span class="plan__title">Museum Only</span>
+              <span class="plan__sub">Self-guided museum tour</span>
+              <span class="plan__pill"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Valid for 1 month only</span>
+            </span>
+            <span class="plan__divider" aria-hidden="true"></span>
+            <span class="plan__price">
+              <span class="plan__amount num" data-bind="museumPrice"></span>
+              <span class="plan__per">per person</span>
+            </span>
+          </label>
+
+          <div class="plan-wrap">
+            <span class="badge-best" aria-hidden="true">Best value</span>
+            <span class="stamp" aria-hidden="true"><span class="stamp__big num">50% OFF</span><span class="stamp__small">2nd ticket</span></span>
+            <label class="plan plan--featured" data-plan="complete">
+              <input class="plan__input" type="radio" name="plan" value="complete" checked>
+              <span class="plan__radio" aria-hidden="true"></span>
+              <span class="plan__body">
+                <span class="plan__title">Complete Experience</span>
+                <span class="plan__sub plan__sub--warm">Museum + Audioguide + Ghost Hunting Experience</span>
+                <span class="sr-only">Best value. 50% off the 2nd ticket.</span>
+              </span>
+              <span class="plan__divider plan__divider--warm" aria-hidden="true"></span>
+              <span class="plan__price">
+                <span class="pair">
+                  <strong class="pair__amount num" data-bind="pairEach"></strong>
+                  <span class="pair__label">each for 2 tickets</span>
+                </span>
+                <span class="plan__single num">1 ticket <strong data-bind="firstPrice"></strong></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <ul class="includes" role="list">
+          <li class="includes__item includes__item--hero">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="includes__cal"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+            <span><strong>Anytime ticket — never expires</strong><span>No need to book a date or time. Come whenever you like.</span></span>
+          </li>
+          <li class="includes__item"><svg aria-hidden="true" viewBox="0 0 24 24" class="includes__check"><path d="M20 6 9 17l-5-5"/></svg>Everything in Museum Only</li>
+          <li class="includes__item"><svg aria-hidden="true" viewBox="0 0 24 24" class="includes__check"><path d="M20 6 9 17l-5-5"/></svg>Audioguide — immersive stories</li>
+          <li class="includes__item"><svg aria-hidden="true" viewBox="0 0 24 24" class="includes__check"><path d="M20 6 9 17l-5-5"/></svg>Ghost Hunting Experience</li>
+        </ul>
+      </div>
+
+      <section class="summary" aria-label="Order summary">
+        <div class="collapse" id="friend" aria-hidden="true">
+          <div class="collapse__inner">
+            <div class="friend">
+              <svg class="friend__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>
+              <span class="friend__text">
+                <strong>Bring a friend and save!</strong>
+                <span data-bind="friendText"></span>
+              </span>
+              <button type="button" class="btn btn--friend num" data-action="friend" data-bind="friendBtn"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="qty-row">
+          <span class="qty-row__label" id="qty-label">Number of tickets</span>
+          <div class="stepper" role="group" aria-labelledby="qty-label">
+            <button type="button" class="stepper__btn" data-action="dec" aria-label="Remove a ticket"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+            <output class="stepper__value num" aria-live="polite" data-odo="qty"></output>
+            <button type="button" class="stepper__btn" data-action="inc" aria-label="Add a ticket"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+
+        <div class="totals">
+          <div class="totals__row">
+            <span class="totals__label">Total</span>
+            <span class="totals__values" aria-live="polite">
+              <span class="totals__amount num" data-odo="pageTotal"></span>
+              <s class="totals__strike num" data-bind="pageStrike" data-show="hasPageStrike"></s>
+            </span>
+          </div>
+          <span class="save-pill" data-show="hasPageStrike">You save <strong class="num" data-bind="pageSave"></strong></span>
+          <div class="breakdown">
+            <span class="breakdown__title">Price breakdown</span>
+            <div class="breakdown__lines" data-list="pageLines"></div>
+            <span class="breakdown__note" data-bind="taxNote"></span>
+          </div>
+          <button type="button" class="nudge" data-action="inc" data-show="hasNudge">
+            <span class="nudge__plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span class="nudge__text"><strong data-bind="nudgeTitle"></strong><span data-bind="nudgeSub"></span></span>
+            <strong class="nudge__price num" data-bind="nextPrice"></strong>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn--primary btn--buy" data-action="buy">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          Buy Tickets
+        </button>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="flow" id="flow" hidden>
+  <div class="flow__dialog" role="dialog" aria-modal="true" aria-labelledby="flow-title" tabindex="-1">
+    <span class="flow__grabber" aria-hidden="true"></span>
+    <div class="flow__bar">
+      <button type="button" class="flow__back" data-action="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Back</button>
+      <button type="button" class="flow__close" data-action="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+
+    <!-- Step 2: bracelet upsell -->
+    <div class="step" data-step="bracelet" hidden>
+      <h2 class="step__title step__title--center" id="flow-title-bracelet">Protection Bracelet</h2>
+      <div class="band-hero">
+        <img class="band-hero__img" id="band-hero" src="assets/img/bracelet-hero.webp" alt="Red cord protection bracelet with a pentagram charm" width="762" height="558">
+        <span class="band-hero__shade" aria-hidden="true"></span>
+        <span class="band-hero__tag">Museum souvenir</span>
+        <span class="band-hero__price num"><s data-bind="bandWas"></s><span data-bind="bandPrice"></span></span>
+      </div>
+      <div class="thumbs" role="group" aria-label="Bracelet photos">
+        <button type="button" class="thumb" data-thumb="0" aria-label="Bracelet on black"><img src="assets/img/bracelet-hero.webp" alt="" width="762" height="558" loading="lazy"></button>
+        <button type="button" class="thumb" data-thumb="1" aria-label="Worn on the wrist"><img src="assets/img/b-wrist.webp" alt="" width="756" height="558" loading="lazy"></button>
+        <button type="button" class="thumb" data-thumb="2" aria-label="Pentagram charm close-up"><img src="assets/img/b-close.webp" alt="" width="508" height="450" loading="lazy"></button>
+        <button type="button" class="thumb" data-thumb="3" aria-label="Bracelet on stone"><img src="assets/img/b-stone.webp" alt="" width="502" height="450" loading="lazy"></button>
+      </div>
+      <div class="band-copy">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="band-copy__icon"><circle cx="12" cy="12" r="10.5"/><path d="M12 2.5 17.6 19.7 3 9.1h18L6.4 19.7Z"/></svg>
+        <p>Worn to guard against what follows you out of the dark. The pentagram — protection since the Middle Ages, when shadow pressed closer than light. <strong>Take your protection with you.</strong></p>
+      </div>
+      <div class="chips"><span class="chip">Adjustable cord</span><span class="chip">Pentagram charm</span></div>
+      <div class="band-qty">
+        <span class="band-qty__label"><strong id="band-qty-label">Quantity</strong><span>One per guest is popular</span></span>
+        <div class="stepper stepper--sm" role="group" aria-labelledby="band-qty-label">
+          <button type="button" class="stepper__btn" data-action="bandDec" aria-label="Remove a bracelet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <output class="stepper__value num" aria-live="polite" data-odo="bandQty"></output>
+          <button type="button" class="stepper__btn" data-action="bandInc" aria-label="Add a bracelet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+      <button type="button" class="btn btn--primary btn--band" data-action="bandYes">Add <span class="num" data-bind="bandQty"></span> <span data-bind="bandWord"></span> · <span class="num">+<span data-bind="bandCost"></span></span></button>
+      <button type="button" class="btn btn--link" data-action="bandNo">No thanks, continue</button>
+      <div class="running">
+        <span><span data-bind="qty"></span> × <span data-bind="planName"></span></span>
+        <span>Total <strong class="num" data-odo="grand"></strong></span>
+      </div>
+    </div>
+
+    <!-- Step 3: review & pay -->
+    <div class="step" data-step="payment" hidden>
+      <h2 class="step__title" id="flow-title-payment">Review your order</h2>
+
+      <div class="review-row">
+        <span class="review-row__label"><strong id="pay-qty-label">Tickets</strong><span data-bind="planName"></span></span>
+        <div class="stepper stepper--sm" role="group" aria-labelledby="pay-qty-label">
+          <button type="button" class="stepper__btn" data-action="dec" aria-label="Remove a ticket"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <output class="stepper__value num" aria-live="polite" data-odo="qty"></output>
+          <button type="button" class="stepper__btn" data-action="inc" aria-label="Add a ticket"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+
+      <div class="insurance" id="insurance">
+        <div class="insurance__row">
+          <label class="insurance__check">
+            <input type="checkbox" id="insurance-input" checked>
+            <span class="checkbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="insurance__text">
+              <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Ticket Insurance</strong>
+              <span>Full refund if you can't attend</span>
+            </span>
+          </label>
+          <button type="button" class="info-btn" data-action="insInfo" aria-expanded="false" aria-controls="insurance-info" aria-label="More about ticket insurance"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></svg></button>
+          <span class="insurance__price num"><strong>+<span data-bind="protectCost"></span></strong><span><span data-bind="protectEach"></span> × <span data-bind="qty"></span></span></span>
+        </div>
+        <div class="insurance__info" id="insurance-info" hidden>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Get your ticket price back if you can't make it to the museum.</span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Covers every ticket in this order — <span class="num" data-bind="protectEach"></span> per ticket.</span></span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>[ADD CLAIM WINDOW AND CONDITIONS]</span>
+          <a href="#insurance-terms" data-link="insuranceTerms">Read full terms</a>
+        </div>
+      </div>
+
+      <div class="promo">
+        <button type="button" class="btn btn--text" data-action="openPromo" data-show="showPromoLink">Have a promo code?</button>
+        <div class="promo__field" data-show="showPromoField">
+          <div class="promo__row">
+            <input id="promo-code" type="text" aria-label="Promo code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Promo code">
+            <button type="button" class="btn btn--ghost" data-action="applyCode">Apply</button>
+          </div>
+          <span class="promo__error" role="alert" data-bind="err"></span>
+        </div>
+        <span class="promo__applied" data-show="hasApplied">
+          <strong data-bind="appliedCode"></strong><span data-bind="appliedLabel"></span>
+          <button type="button" class="promo__remove" data-action="removeCode" aria-label="Remove promo code"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </span>
+      </div>
+
+      <div class="bill">
+        <div class="bill__lines" data-list="lines"></div>
+        <div class="bill__total">
+          <span class="bill__label"><strong>Total to pay</strong><span>Processing fee included</span></span>
+          <span class="bill__values">
+            <strong class="bill__amount num" data-odo="grand"></strong>
+            <span class="bill__save" data-show="hasSave">You save <span class="num" data-bind="save"></span></span>
+          </span>
+        </div>
+      </div>
+
+      <label class="terms" id="terms">
+        <input type="checkbox" id="terms-input">
+        <span>I agree to the <a href="#terms" data-link="terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="#refunds" data-link="refunds" target="_blank" rel="noopener">Refund Policy</a></span>
+      </label>
+
+      <div class="express">
+        <button type="button" class="btn btn--apple" data-pay="apple_pay" aria-label="Pay with Apple Pay"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Pay</button>
+        <button type="button" class="btn btn--google" data-pay="google_pay" aria-label="Pay with Google Pay"><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#FFC107" stroke="none" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" stroke="none" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" stroke="none" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" stroke="none" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>Pay</button>
+      </div>
+      <div class="divider"><span>or pay by card</span></div>
+      <!-- Square Web Payments: card.attach('#card-container') replaces these placeholder fields -->
+      <div class="card-fields" id="card-container">
+        <input type="text" inputmode="numeric" autocomplete="cc-number" aria-label="Card number" placeholder="Card number" maxlength="23" data-format="card">
+        <input type="text" inputmode="numeric" autocomplete="cc-exp" aria-label="Expiry date" placeholder="MM/YY" maxlength="5" data-format="exp">
+        <input type="text" inputmode="numeric" autocomplete="cc-csc" aria-label="Security code" placeholder="CVC" maxlength="4" data-format="cvc">
+      </div>
+      <button type="button" class="btn btn--primary btn--pay" data-pay="card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pay <span class="num" data-bind="grand"></span></button>
+      <p class="secure">Secure payment. Tickets arrive by email right after checkout.</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/tickets.js" defer></script>
+</body>
+</html>
