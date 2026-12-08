@@ -185,6 +185,11 @@ a { color: #ff8a8a; text-underline-offset: 3px; }
 .flow__close svg { width: 18px; height: 18px; stroke-width: 2.2; }
 .flow__bar--end { justify-content: flex-end; }
 .info-photo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); background: #0b0b0b; }
+.info-head { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.info-head__eyebrow { color: #ff3030; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.info-list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.info-list li { display: flex; gap: 12px; color: #d9cccc; font-size: 15px; line-height: 1.5; }
+.info-list svg { width: 20px; height: 20px; flex: none; margin-top: 2px; stroke: #ff4a4a; stroke-width: 1.8; }
 .info-photo--empty { display: flex; align-items: center; justify-content: center; border-style: dashed; color: var(--muted-3); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
 .info-text { margin: 0; color: #cbbfbf; font-size: 15px; line-height: 1.55; }
 
