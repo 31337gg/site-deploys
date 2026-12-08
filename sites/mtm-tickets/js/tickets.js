@@ -170,8 +170,6 @@
     setText('pageStrike', money(v.regular));
     setText('pageSave', money(v.regular - v.sub));
     setShow('hasPageStrike', v.regular > v.sub);
-    renderLines('pageLines', v.tl);
-    setText('taxNote', P.tax ? 'Processing fee included · ' + P.taxShort + ' added at checkout' : 'Processing fee included');
     setShow('hasNudge', v.bundle && n >= 2 && n < MAX_T);
     setText('nudgeTitle', n === 2 ? 'Add one more for a friend' : 'Add another ticket');
     setText('nudgeSub', n === 2 ? '3rd ticket price' : 'Every next ticket price');
@@ -256,19 +254,46 @@
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }, REDUCED.matches ? 0 : 270);
   }
+  var ghost = $('#ghost'), ghostDialog = $('.flow__dialog', ghost), ghostFrom = null, ghostTimer = null;
+  function openGhost() {
+    clearTimeout(ghostTimer);
+    ghostFrom = document.activeElement;
+    ghost.hidden = false;
+    ghost.setAttribute('data-mode', MQ.matches ? 'pop' : 'sheet');
+    play(ghost, 'is-in');
+    document.documentElement.classList.add('is-locked');
+    if ('inert' in page) page.inert = true; else page.setAttribute('aria-hidden', 'true');
+    ghostDialog.focus({ preventScroll: true });
+  }
+  function closeGhost() {
+    if (ghost.hidden || ghost.classList.contains('is-out')) return;
+    play(ghost, 'is-out');
+    ghostTimer = setTimeout(function () {
+      ghost.hidden = true; ghost.classList.remove('is-out');
+      document.documentElement.classList.remove('is-locked');
+      if ('inert' in page) page.inert = false; else page.removeAttribute('aria-hidden');
+      if (ghostFrom && ghostFrom.focus) ghostFrom.focus({ preventScroll: true });
+    }, REDUCED.matches ? 0 : 270);
+  }
+  ghost.addEventListener('click', function (e) { if (e.target === ghost) closeGhost(); });
+
   function goPayment(bands) { set({ bands: bands, step: 'payment' }); showStep('payment', true); }
 
-  MQ.addEventListener && MQ.addEventListener('change', function () { if (!flow.hidden) flow.setAttribute('data-mode', modeFor(state.step)); });
+  MQ.addEventListener && MQ.addEventListener('change', function () {
+    if (!flow.hidden) flow.setAttribute('data-mode', modeFor(state.step));
+    if (!ghost.hidden) ghost.setAttribute('data-mode', MQ.matches ? 'pop' : 'sheet');
+  });
 
   document.addEventListener('keydown', function (e) {
-    if (flow.hidden) return;
-    if (e.key === 'Escape') { e.preventDefault(); closeFlow(); return; }
+    var open = !ghost.hidden ? { box: ghostDialog, close: closeGhost } : !flow.hidden ? { box: dialog, close: closeFlow } : null;
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); open.close(); return; }
     if (e.key !== 'Tab') return;
-    var f = $$('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])', dialog)
+    var f = $$('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])', open.box)
       .filter(function (el) { return el.offsetParent !== null; });
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { e.preventDefault(); last.focus(); }
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === open.box)) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   flow.addEventListener('click', function (e) { if (e.target === flow) closeFlow(); });
@@ -295,7 +320,9 @@
     insInfo: function () { set({ insInfo: !state.insInfo }); },
     openPromo: function () { set({ promoOpen: true }); promoInput.focus(); },
     applyCode: applyCode,
-    removeCode: function () { set({ applied: '', err: '' }); }
+    removeCode: function () { set({ applied: '', err: '' }); },
+    ghost: function () { openGhost(); },
+    closeGhost: function () { closeGhost(); }
   };
 
   document.addEventListener('click', function (e) {

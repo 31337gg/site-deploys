@@ -108,7 +108,7 @@
           </li>
           <li class="includes__item"><svg aria-hidden="true" viewBox="0 0 24 24" class="includes__check"><path d="M20 6 9 17l-5-5"/></svg>Everything in Museum Only</li>
           <li class="includes__item"><svg aria-hidden="true" viewBox="0 0 24 24" class="includes__check"><path d="M20 6 9 17l-5-5"/></svg>Audioguide — immersive stories</li>
-          <li class="includes__item"><svg aria-hidden="true" viewBox="0 0 24 24" class="includes__check"><path d="M20 6 9 17l-5-5"/></svg>Ghost Hunting Experience</li>
+          <li class="includes__item"><svg aria-hidden="true" viewBox="0 0 24 24" class="includes__check"><path d="M20 6 9 17l-5-5"/></svg><button type="button" class="more-link" data-action="ghost" aria-haspopup="dialog">Ghost Hunting Experience<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></svg></button></li>
         </ul>
       </div>
 
@@ -144,11 +144,6 @@
             </span>
           </div>
           <span class="save-pill" data-show="hasPageStrike">You save <strong class="num" data-bind="pageSave"></strong></span>
-          <div class="breakdown">
-            <span class="breakdown__title">Price breakdown</span>
-            <div class="breakdown__lines" data-list="pageLines"></div>
-            <span class="breakdown__note" data-bind="taxNote"></span>
-          </div>
           <button type="button" class="nudge" data-action="inc" data-show="hasNudge">
             <span class="nudge__plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
             <span class="nudge__text"><strong data-bind="nudgeTitle"></strong><span data-bind="nudgeSub"></span></span>
@@ -179,7 +174,7 @@
       <div class="band-hero">
         <img class="band-hero__img" id="band-hero" src="assets/img/bracelet-hero.webp" alt="Red cord protection bracelet with a pentagram charm" width="762" height="558">
         <span class="band-hero__shade" aria-hidden="true"></span>
-        <span class="band-hero__tag">Museum souvenir</span>
+        <span class="band-hero__tag">Limited offer</span>
         <span class="band-hero__price num"><s data-bind="bandWas"></s><span data-bind="bandPrice"></span></span>
       </div>
       <div class="thumbs" role="group" aria-label="Bracelet photos">
@@ -287,6 +282,22 @@
       </div>
       <button type="button" class="btn btn--primary btn--pay" data-pay="card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pay <span class="num" data-bind="grand"></span></button>
       <p class="secure">Secure payment. Tickets arrive by email right after checkout.</p>
+    </div>
+  </div>
+</div>
+
+<div class="flow flow--info" id="ghost" hidden>
+  <div class="flow__dialog" role="dialog" aria-modal="true" aria-labelledby="ghost-title" tabindex="-1">
+    <span class="flow__grabber" aria-hidden="true"></span>
+    <div class="flow__bar flow__bar--end">
+      <button type="button" class="flow__close" data-action="closeGhost" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="step">
+      <h2 class="step__title step__title--center" id="ghost-title">Ghost Hunting Experience</h2>
+      <!-- Replace with the real photo: <img class="info-photo" src="assets/img/ghost-hunting.webp" alt="..." width="..." height="..."> -->
+      <div class="info-photo info-photo--empty" role="img" aria-label="Photo coming soon">[GHOST HUNTING PHOTO]</div>
+      <p class="info-text">[GHOST HUNTING DESCRIPTION]</p>
+      <button type="button" class="btn btn--primary btn--band" data-action="closeGhost">Got it</button>
     </div>
   </div>
 </div>
