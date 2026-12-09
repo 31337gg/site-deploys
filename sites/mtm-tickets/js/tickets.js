@@ -120,7 +120,7 @@
   var promoInput = $('#promo-code');
   var odos = $$('[data-odo]').map(function (el) { return { key: el.getAttribute('data-odo'), odo: new Odometer(el) }; });
 
-  $$('button, .plan').forEach(function (b) { b.classList.add('ripple-host'); });
+  $$('button:not(.video-poster), .plan').forEach(function (b) { b.classList.add('ripple-host'); });
   $$('[data-link]').forEach(function (a) { var u = CFG.links && CFG.links[a.getAttribute('data-link')]; if (u) a.href = u; });
 
   function setText(key, val) { $$('[data-bind="' + key + '"]').forEach(function (el) { if (el.textContent !== String(val)) el.textContent = val; }); }
