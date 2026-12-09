@@ -359,6 +359,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-action],[data-thumb],[data-pay]');
     if (!t || t.disabled) return;
+    if (t.tagName === 'A') e.preventDefault();
     if (t.hasAttribute('data-thumb')) { set({ hero: +t.getAttribute('data-thumb') }); return; }
     if (t.hasAttribute('data-pay')) { checkout(t.getAttribute('data-pay')); return; }
     var fn = actions[t.getAttribute('data-action')];
