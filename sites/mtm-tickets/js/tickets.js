@@ -277,6 +277,35 @@
   }
   ghost.addEventListener('click', function (e) { if (e.target === ghost) closeGhost(); });
 
+  /* full-screen video (Ghost Hunting) */
+  var lightbox = $('#video-lightbox'), video = $('#ghost-video'), videoFrom = null;
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function openVideo() {
+    videoFrom = document.activeElement;
+    lightbox.hidden = false;
+    if ('inert' in ghost) ghost.inert = true;
+    var p = video.play(); if (p && p.catch) p.catch(function () {});
+    var rf = lightbox.requestFullscreen || lightbox.webkitRequestFullscreen;
+    if (rf && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      try { var r = rf.call(lightbox); if (r && r.catch) r.catch(function () {}); } catch (err) {}
+    } else if (video.webkitEnterFullscreen) {
+      try { video.webkitEnterFullscreen(); } catch (err) {}
+    }
+    $('.lightbox__close').focus({ preventScroll: true });
+  }
+  function closeVideo() {
+    if (lightbox.hidden) return;
+    video.pause();
+    if (fsElement()) { var ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) { try { var r = ex.call(document); if (r && r.catch) r.catch(function () {}); } catch (err) {} } }
+    lightbox.hidden = true;
+    if ('inert' in ghost) ghost.inert = false;
+    setTimeout(function () { if (videoFrom && videoFrom.focus) videoFrom.focus({ preventScroll: true }); }, 0);
+  }
+  function onFsChange() { if (!fsElement() && !lightbox.hidden) closeVideo(); }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  video.addEventListener('webkitendfullscreen', closeVideo);
+
   function goPayment(bands) { set({ bands: bands, step: 'payment' }); showStep('payment', true); }
 
   MQ.addEventListener && MQ.addEventListener('change', function () {
@@ -285,11 +314,11 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    var open = !ghost.hidden ? { box: ghostDialog, close: closeGhost } : !flow.hidden ? { box: dialog, close: closeFlow } : null;
+    var open = !lightbox.hidden ? { box: lightbox, close: closeVideo } : !ghost.hidden ? { box: ghostDialog, close: closeGhost } : !flow.hidden ? { box: dialog, close: closeFlow } : null;
     if (!open) return;
     if (e.key === 'Escape') { e.preventDefault(); open.close(); return; }
     if (e.key !== 'Tab') return;
-    var f = $$('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])', open.box)
+    var f = $$('a[href], button:not([disabled]), input:not([disabled]), video, [tabindex]:not([tabindex="-1"])', open.box)
       .filter(function (el) { return el.offsetParent !== null; });
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1];
@@ -322,7 +351,9 @@
     applyCode: applyCode,
     removeCode: function () { set({ applied: '', err: '' }); },
     ghost: function () { openGhost(); },
-    closeGhost: function () { closeGhost(); }
+    closeGhost: function () { closeGhost(); },
+    playVideo: function () { openVideo(); },
+    closeVideo: function () { closeVideo(); }
   };
 
   document.addEventListener('click', function (e) {
